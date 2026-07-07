@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="krti_arena">
+    <static>true</static>
+    <link name="link">
+      
+      <!-- Visual dari file Blender (Di-eksport utuh dengan warna RGB aslinya) -->
+      <visual name="visual">
+        <geometry>
+          <mesh>
+            <uri>model://krti_arena/meshes/arena_vtol.dae</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+      </visual>
+
+      <!-- Collision dari Mesh yang sama persis agar seluruh gate terdeteksi secara fisik -->
+      <collision name="collision">
+        <geometry>
+          <mesh>
+            <uri>model://krti_arena/meshes/arena_vtol.dae</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>100</mu>
+              <mu2>50</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+
+      <!-- Pijakan tanah utama agar aman tidak tembus -->
+      <collision name="collision_floor_main">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>200 200</size>
+          </plane>
+        </geometry>
+      </collision>
+
+    </link>
+  </model>
+</sdf>
